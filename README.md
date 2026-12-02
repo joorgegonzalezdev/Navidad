@@ -2,7 +2,10 @@
 
 Página familiar para escribir una carta a Santa (una por persona) y ver las listas de deseos de los demás desde cualquier dispositivo.
 
-**En vivo:** https://br-dawn-hat-benx61d5-cartas.compute.c-9.us-east-2.aws.neon.tech/
+**En vivo:** https://joorgegonzalezdev.github.io/Navidad/
+
+- Página (estática): GitHub Pages, desde `index.html` en la raíz de `main`.
+- API + base de datos: https://br-dawn-hat-benx61d5-cartas.compute.c-9.us-east-2.aws.neon.tech (Neon).
 
 ## Cómo funciona
 
@@ -30,7 +33,9 @@ Página familiar para escribir una carta a Santa (una por persona) y ver las lis
 npm install
 # .env con DATABASE_URL=... (cadena de conexión de Neon)
 npm run dev      # http://localhost:8787
-npm run build    # dist/index.mjs + dist/function.zip
+npm run build    # index.html (GitHub Pages) + dist/index.mjs + dist/function.zip
 ```
+
+`index.html` en la raíz se genera desde `public/`; edita siempre `public/` y corre `npm run build`. Después haz commit y push para actualizar GitHub Pages. Solo hay que volver a publicar la función en Neon si cambias `src/server.js`.
 
 Para publicar: `neon functions deploy cartas --src dist/index.mjs --no-bundle` (o sube `dist/function.zip` por la API de Neon).

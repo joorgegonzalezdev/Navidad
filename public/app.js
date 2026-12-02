@@ -25,11 +25,15 @@ const estado = {
 };
 
 // ---------- API ----------
+// En GitHub Pages la página es estática y la API vive en Neon; en Neon o en local, misma URL.
+const API_NEON = 'https://br-dawn-hat-benx61d5-cartas.compute.c-9.us-east-2.aws.neon.tech';
+const API_BASE = /\.github\.io$/.test(location.hostname) ? API_NEON : '';
+
 async function api(ruta, { metodo = 'GET', cuerpo, conCodigo = false, codigo } = {}) {
   const headers = {};
   if (cuerpo) headers['content-type'] = 'application/json';
   if (conCodigo) headers['x-carta-codigo'] = codigo ?? estado.codigo ?? '';
-  const r = await fetch(ruta, { method: metodo, headers, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+  const r = await fetch(API_BASE + ruta, { method: metodo, headers, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
     const e = new Error(data.error || 'No se pudo conectar. Revisa tu internet.');

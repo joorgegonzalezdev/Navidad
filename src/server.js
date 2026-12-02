@@ -145,16 +145,36 @@ async function api(req, ruta) {
   return error('No encontrado.', 404);
 }
 
+// Orígenes que pueden llamar a la API desde el navegador (la página vive en GitHub Pages).
+const ORIGENES = new Set([
+  'https://joorgegonzalezdev.github.io',
+  'http://localhost:8787',
+  'http://localhost:8080',
+]);
+
+function conCors(req, res) {
+  const origen = req.headers.get('origin');
+  if (origen && ORIGENES.has(origen)) {
+    res.headers.set('access-control-allow-origin', origen);
+    res.headers.set('access-control-allow-methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.headers.set('access-control-allow-headers', 'content-type, x-carta-codigo');
+    res.headers.set('access-control-max-age', '86400');
+    res.headers.append('vary', 'Origin');
+  }
+  return res;
+}
+
 export default {
   async fetch(req) {
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
     if (ruta.startsWith('/api/')) {
+      if (req.method === 'OPTIONS') return conCors(req, new Response(null, { status: 204 }));
       try {
-        return await api(req, ruta);
+        return conCors(req, await api(req, ruta));
       } catch (e) {
-        if (e instanceof Error && !('code' in e)) return error(e.message, 400);
+        if (e instanceof Error && !('code' in e)) return conCors(req, error(e.message, 400));
         console.error(e);
-        return error('Algo salió mal en el taller de Santa. Intenta de nuevo.', 500);
+        return conCors(req, error('Algo salió mal en el taller de Santa. Intenta de nuevo.', 500));
       }
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return error('Método no permitido.', 405);

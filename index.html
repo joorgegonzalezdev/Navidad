@@ -1,0 +1,1084 @@
+<!-- Generado por scripts/build.mjs desde public/. No editar a mano. -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a22">
+<title>Cartas a Santa</title>
+<meta name="description" content="Escribe tu carta a Santa y mira la lista de deseos de tu familia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='38' rx='5' fill='%23fff8ee' stroke='%23b3202a' stroke-width='4'/%3E%3Cpath d='M8 18l24 18 24-18' fill='none' stroke='%23b3202a' stroke-width='4'/%3E%3Ccircle cx='32' cy='36' r='7' fill='%23c9a24a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>/* ===== Tokens ===== */
+:root {
+  /* Marco de la app: noche de invierno */
+  --noche: #0f2a22;
+  --noche-2: #163a2f;
+  --crema: #fff8ee;
+  --papel: #fffdf8;
+  --tinta: #2a1d18;
+  --tinta-suave: #6b5a50;
+  --rojo: #b3202a;
+  --rojo-osc: #8a1820;
+  --verde: #1f5b3a;
+  --oro: #c9a24a;
+  --borde: #e8dccb;
+  --sombra: 0 18px 40px -18px rgb(0 0 0 / .55), 0 2px 6px rgb(0 0 0 / .15);
+
+  --f-titulo: 'Mountains of Christmas', 'Georgia', serif;
+  --f-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --r-1: 10px;
+  --r-2: 18px;
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 40px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--f-texto);
+  color: var(--crema);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgb(201 162 74 / .18), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgb(179 32 42 / .22), transparent 60%),
+    linear-gradient(180deg, var(--noche) 0%, #0b1f19 100%);
+  background-attachment: fixed;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+button, input, textarea { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; border-radius: 6px; }
+
+/* ===== Nieve de fondo ===== */
+.nieve-fondo { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.nieve-fondo span {
+  position: absolute; top: -10px; border-radius: 50%; background: #fff;
+  animation: caer linear infinite;
+}
+@keyframes caer {
+  to { transform: translate3d(var(--deriva, 20px), 105vh, 0); }
+}
+
+/* ===== Cabecera ===== */
+.cabecera, .pestanas, main, .pie { position: relative; z-index: 1; }
+.cabecera {
+  max-width: 1100px; margin: 0 auto; padding: var(--esp-3) var(--esp-2) var(--esp-2);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); flex-wrap: wrap;
+}
+.cabecera__marca { display: flex; align-items: center; gap: 12px; }
+.cabecera__icono { width: 48px; height: 48px; filter: drop-shadow(0 4px 8px rgb(0 0 0 / .35)); transform: rotate(-6deg); }
+.cabecera h1 { font-family: var(--f-titulo); font-size: clamp(30px, 6vw, 44px); line-height: 1; margin: 0; letter-spacing: .5px; }
+.cabecera__sub { margin: 4px 0 0; color: #e9d7a6; font-weight: 600; font-size: 14px; }
+.cabecera__hola { margin: 0; font-weight: 700; background: rgb(255 255 255 / .08); padding: 6px 14px; border-radius: 999px; }
+
+/* ===== Pestañas ===== */
+.pestanas {
+  max-width: 1100px; margin: 0 auto var(--esp-3); padding: 0 var(--esp-2);
+  display: flex; gap: 6px;
+}
+.pestanas button {
+  flex: 1 1 0; min-height: 48px; padding: 10px 14px; cursor: pointer;
+  background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12);
+  border-radius: 999px; font-weight: 800; color: #f2e8d8; transition: background .2s, color .2s;
+}
+.pestanas button[aria-selected="true"] { background: var(--crema); color: var(--rojo-osc); border-color: var(--crema); }
+.pestanas button:hover:not([aria-selected="true"]) { background: rgb(255 255 255 / .12); }
+.contador {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 4px;
+  border-radius: 999px; background: var(--rojo); color: #fff; font-size: 12px;
+}
+.contador:empty { display: none; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 var(--esp-2) var(--esp-4); }
+
+/* ===== Botones ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 2px solid transparent;
+  font-weight: 800; cursor: pointer; text-decoration: none; transition: transform .12s, background .2s, box-shadow .2s;
+}
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn--primario { background: var(--rojo); color: #fff; box-shadow: 0 6px 16px -6px rgb(179 32 42 / .8); }
+.btn--primario:hover { background: #c4252f; }
+.btn--secundario { background: transparent; border-color: currentColor; }
+.btn--secundario:hover { background: rgb(255 255 255 / .08); }
+.btn--texto { background: transparent; text-decoration: underline; text-underline-offset: 3px; padding-inline: 10px; }
+.btn--peligro { background: transparent; color: #ffb3b3; border-color: rgb(255 179 179 / .5); }
+.btn--peligro:hover { background: rgb(255 120 120 / .12); }
+.btn--chico { min-height: 34px; padding: 4px 12px; font-size: 13px; background: rgb(255 255 255 / .12); color: inherit; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.acciones--fin { justify-content: flex-end; }
+.acciones--columna { flex-direction: column; align-items: stretch; }
+
+/* ===== Estados vacíos ===== */
+.vacio { text-align: center; max-width: 520px; margin: var(--esp-4) auto; padding: var(--esp-4) var(--esp-3);
+  background: rgb(255 255 255 / .05); border: 1px dashed rgb(255 255 255 / .2); border-radius: var(--r-2); }
+.vacio__sobre { font-size: 56px; line-height: 1; margin-bottom: 8px; animation: flotar 3s ease-in-out infinite; }
+.vacio h2 { font-family: var(--f-titulo); font-size: 32px; margin: 0 0 6px; }
+.vacio p { color: #e7dccb; margin: 0 0 var(--esp-3); }
+.vacio .acciones { justify-content: center; }
+@keyframes flotar { 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+/* ===== Mi carta ===== */
+.barra-mia { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.codigo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: rgb(255 255 255 / .07); padding: 8px 8px 8px 14px; border-radius: 999px; }
+.codigo__etiqueta { font-size: 13px; color: #e7dccb; }
+.codigo code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: 2px; color: #fff; }
+.ayuda { font-size: 13px; color: #d9cdbb; margin: 6px 0 var(--esp-2); }
+#miCartaVista { max-width: 680px; margin: 0 auto; }
+
+/* ===== Editor ===== */
+.editor { display: grid; gap: var(--esp-3); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .editor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.editor__form {
+  background: var(--papel); color: var(--tinta); border-radius: var(--r-2); padding: var(--esp-3);
+  box-shadow: var(--sombra);
+}
+.editor__form h2 { font-family: var(--f-titulo); font-size: 34px; margin: 0 0 var(--esp-2); color: var(--rojo-osc); line-height: 1.1; }
+.editor__vista { position: sticky; top: 16px; }
+.editor__vista-titulo { margin: 0 0 8px; font-weight: 800; color: #e9d7a6; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
+
+.campo { display: block; border: 0; padding: 0; margin: 0 0 var(--esp-3); min-width: 0; }
+.campo > span, .campo legend { display: block; font-weight: 800; margin-bottom: 6px; padding: 0; }
+.campo small { font-weight: 600; color: var(--tinta-suave); }
+.editor input, .editor textarea, #dlgRecuperar input {
+  width: 100%; min-height: 46px; padding: 10px 14px; border-radius: var(--r-1);
+  border: 2px solid var(--borde); background: #fff; color: var(--tinta);
+  transition: border-color .15s, box-shadow .15s;
+}
+.editor textarea { resize: vertical; min-height: 110px; }
+.editor input:focus, .editor textarea:focus, #dlgRecuperar input:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 4px rgb(201 162 74 / .25); }
+.editor .ayuda { color: var(--tinta-suave); margin-bottom: 0; }
+
+/* Selector de estilo */
+.estilos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 480px) { .estilos { grid-template-columns: 1fr; } }
+.estilo-op {
+  position: relative; display: grid; gap: 2px; padding: 10px; border-radius: var(--r-1); cursor: pointer;
+  border: 2px solid var(--borde); background: #fff; transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.estilo-op:hover { transform: translateY(-2px); }
+.estilo-op input { position: absolute; opacity: 0; pointer-events: none; }
+.estilo-op:has(input:checked) { border-color: var(--rojo); box-shadow: 0 0 0 3px rgb(179 32 42 / .18); }
+.estilo-op:has(input:focus-visible) { outline: 3px solid var(--oro); outline-offset: 2px; }
+.estilo-op:has(input:checked)::after {
+  content: '✓'; position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; display: grid; place-items: center;
+  background: var(--rojo); color: #fff; border-radius: 50%; font-size: 13px; font-weight: 800;
+}
+.estilo-op__muestra { display: flex; height: 38px; border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+.estilo-op__muestra i { flex: 1; }
+.estilo-op--clasico .estilo-op__muestra i:nth-child(1) { background: #b3202a; }
+.estilo-op--clasico .estilo-op__muestra i:nth-child(2) { background: #fff; box-shadow: inset 0 0 0 1px #eee; }
+.estilo-op--clasico .estilo-op__muestra i:nth-child(3) { background: #1f5b3a; }
+.estilo-op--grinch .estilo-op__muestra i:nth-child(1) { background: #8bc34a; }
+.estilo-op--grinch .estilo-op__muestra i:nth-child(2) { background: #3d5a12; }
+.estilo-op--grinch .estilo-op__muestra i:nth-child(3) { background: #d7263d; }
+.estilo-op--cascanueces .estilo-op__muestra i:nth-child(1) { background: #1c2340; }
+.estilo-op--cascanueces .estilo-op__muestra i:nth-child(2) { background: #7a1f2b; }
+.estilo-op--cascanueces .estilo-op__muestra i:nth-child(3) { background: #c9a24a; }
+.estilo-op__nombre { font-weight: 800; }
+.estilo-op__desc { font-size: 12px; color: var(--tinta-suave); line-height: 1.3; }
+
+/* Deseos en el editor */
+.deseos-editor { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.deseo-item { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: start;
+  padding: 8px; border: 1px solid var(--borde); border-radius: var(--r-1); background: #fffaf2; }
+.deseo-item__campos { display: grid; gap: 6px; min-width: 0; }
+.editor .deseo-item__link { min-height: 36px; font-size: 13px; padding: 6px 10px; }
+.deseo-item__fav, .deseo-item__quitar {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; font-size: 20px; line-height: 1;
+  background: transparent; color: #c9bba8; display: grid; place-items: center;
+}
+.deseo-item__fav.activo { color: var(--oro); background: rgb(201 162 74 / .14); }
+.deseo-item__fav:hover { color: var(--oro); }
+.deseo-item__quitar:hover { color: var(--rojo); background: rgb(179 32 42 / .08); }
+.nuevo-deseo { display: flex; gap: 8px; }
+.nuevo-deseo input { flex: 1; min-width: 0; }
+
+.error { color: #b3202a; background: #fdecec; border-radius: var(--r-1); padding: 10px 14px; font-weight: 700; margin: 0 0 var(--esp-2); }
+
+/* ===== Familia ===== */
+.familia-cabecera h2 { font-family: var(--f-titulo); font-size: 36px; margin: 0; line-height: 1.1; }
+.familia-cabecera p { margin: 4px 0 var(--esp-3); color: #e7dccb; }
+.familia-grid { display: grid; gap: var(--esp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.familia-grid[aria-busy="true"]::before { content: 'Buscando cartas en el buzón…'; color: #e7dccb; }
+.familia-item { all: unset; display: block; cursor: pointer; border-radius: var(--r-2); transition: transform .2s; }
+.familia-item:nth-child(3n+1) { transform: rotate(-1deg); }
+.familia-item:nth-child(3n+2) { transform: rotate(.8deg); }
+.familia-item:hover, .familia-item:focus-visible { transform: translateY(-4px) rotate(0); }
+.familia-item:focus-visible { outline: 3px solid var(--oro); outline-offset: 4px; }
+.familia-item .carta { height: 100%; }
+
+/* ===== Carta (base) ===== */
+.carta {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: var(--r-2); padding: var(--esp-3); box-shadow: var(--sombra);
+  color: var(--tinta);
+}
+.carta__adorno { width: 100%; height: auto; margin: -6px 0 6px; position: relative; z-index: 1; }
+.carta__cuerpo { position: relative; z-index: 1; }
+.carta__saludo { font-size: 26px; margin: 0 0 10px; line-height: 1.15; }
+.carta__mensaje { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 var(--esp-2); }
+.carta__subtitulo { font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; margin: var(--esp-2) 0 6px; }
+.carta__deseos { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.carta__deseos li { overflow-wrap: anywhere; padding-left: 2px; }
+.carta__deseos .estrella { margin-right: 4px; }
+.carta__link { font-weight: 700; font-size: 13px; }
+.carta__vacia, .carta__mas { font-style: italic; opacity: .75; margin: 6px 0 0; }
+.carta__firma { margin: var(--esp-3) 0 0; display: grid; text-align: right; }
+.carta__firma strong { font-size: 30px; line-height: 1.1; }
+.carta__fecha { text-align: right; font-size: 12px; opacity: .65; margin: 6px 0 0; }
+.carta__nombre { margin: 0; font-size: 28px; line-height: 1.1; overflow-wrap: anywhere; }
+.carta__estilo-tag { display: inline-block; margin-top: 14px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 999px; }
+.carta--compacta { padding: var(--esp-2) var(--esp-3) var(--esp-3); }
+.carta--compacta .carta__adorno { max-height: 60px; }
+
+/* ----- Estilo 1: Navideño clásico ----- */
+.carta--clasico {
+  background:
+    radial-gradient(circle at 12% 0%, rgb(179 32 42 / .08), transparent 40%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgb(31 91 58 / .08) 31px 32px),
+    #fffaf1;
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #b3202a 0 14px, #fff 14px 28px, #1f5b3a 28px 42px, #fff 42px 56px) 10;
+  border-radius: 6px;
+}
+.carta--clasico .carta__saludo,
+.carta--clasico .carta__firma strong,
+.carta--clasico .carta__nombre { font-family: var(--f-titulo); color: #8a1820; }
+.carta--clasico .carta__saludo { font-size: 34px; }
+.carta--clasico .carta__subtitulo { color: #1f5b3a; }
+.carta--clasico .carta__deseos li::marker { color: #b3202a; font-weight: 800; }
+.carta--clasico .estrella { color: #c9a24a; }
+.carta--clasico .carta__link { color: #1f5b3a; }
+.carta--clasico .carta__firma span { color: #6b5a50; }
+.carta--clasico .carta__estilo-tag { background: #b3202a; color: #fff; }
+.carta__nieve { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.carta__nieve span {
+  position: absolute; top: -20px; color: #9fc3d9; opacity: .8;
+  animation: caerCarta linear infinite;
+}
+@keyframes caerCarta {
+  0% { transform: translate3d(0, -20px, 0) rotate(0); }
+  100% { transform: translate3d(var(--deriva, 20px), 900px, 0) rotate(360deg); }
+}
+
+/* ----- Estilo 2: Grinch ----- */
+.carta--grinch {
+  --gr-verde: #8bc34a;
+  --gr-osc: #2f4a10;
+  background:
+    radial-gradient(circle at 90% 10%, rgb(255 255 255 / .35), transparent 30%),
+    radial-gradient(circle at 20% 110%, rgb(47 74 16 / .25), transparent 50%),
+    repeating-linear-gradient(-35deg, transparent 0 18px, rgb(255 255 255 / .06) 18px 22px),
+    #a5d65f;
+  border: 4px solid var(--gr-osc);
+  border-radius: 28px 10px 34px 14px / 14px 32px 12px 30px;
+  transform: rotate(-.6deg);
+  box-shadow: 8px 10px 0 #2f4a10, var(--sombra);
+  font-family: 'Chewy', var(--f-texto);
+  letter-spacing: .3px;
+  color: #1f2f0a;
+}
+.carta--grinch .carta__saludo, .carta--grinch .carta__nombre { color: var(--gr-osc); transform: rotate(-2deg); transform-origin: left; font-size: 32px; }
+.carta--grinch .carta__mensaje { font-family: var(--f-texto); font-weight: 600; }
+.carta--grinch .carta__subtitulo { color: #d7263d; font-family: 'Chewy', var(--f-texto); font-size: 16px; letter-spacing: 1px; text-transform: none; }
+.carta--grinch .carta__deseos { font-size: 18px; }
+.carta--grinch .carta__deseos li:nth-child(odd) { transform: rotate(-1.2deg); }
+.carta--grinch .carta__deseos li:nth-child(even) { transform: rotate(1deg) translateX(4px); }
+.carta--grinch .carta__deseos li::marker { color: #d7263d; }
+.carta--grinch .estrella { color: #d7263d; }
+.carta--grinch .carta__link { color: #5a0d17; }
+.carta--grinch .carta__firma { transform: rotate(-3deg); }
+.carta--grinch .carta__firma span { font-size: 15px; }
+.carta--grinch .carta__firma strong { color: #d7263d; font-weight: 400; }
+.carta--grinch .carta__firma strong::after { content: ' ♥'; animation: latir 1.6s ease-in-out infinite; display: inline-block; }
+.carta--grinch .carta__estilo-tag { background: var(--gr-osc); color: var(--gr-verde); }
+@keyframes latir { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.35); } 30% { transform: scale(1); } 45% { transform: scale(1.25); } }
+
+/* ----- Estilo 3: Cascanueces ----- */
+.carta--cascanueces {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(201 162 74 / .25), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4 L23 17 L36 20 L23 23 L20 36 L17 23 L4 20 L17 17Z' fill='%23c9a24a' fill-opacity='.07'/%3E%3C/svg%3E"),
+    #fbf5ea;
+  border: 2px solid #c9a24a;
+  outline: 6px solid #1c2340;
+  outline-offset: -14px;
+  border-radius: 4px;
+  padding: calc(var(--esp-3) + 12px);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  color: #1c2340;
+  box-shadow: inset 0 0 0 9px #fbf5ea, inset 0 0 0 10px #7a1f2b, var(--sombra);
+}
+.carta--cascanueces .carta__adorno { max-width: 340px; margin-inline: auto; }
+.carta--cascanueces .carta__saludo,
+.carta--cascanueces .carta__nombre { font-family: 'Cinzel Decorative', Georgia, serif; color: #7a1f2b; font-size: 24px; text-align: center; }
+.carta--cascanueces .carta__mensaje { font-style: italic; }
+.carta--cascanueces .carta__subtitulo { font-family: 'Cinzel Decorative', Georgia, serif; color: #1c2340; text-align: center; font-size: 13px;
+  display: flex; align-items: center; gap: 10px; }
+.carta--cascanueces .carta__subtitulo::before, .carta--cascanueces .carta__subtitulo::after { content: ''; flex: 1; height: 1px; background: #c9a24a; }
+.carta--cascanueces .carta__deseos li::marker { color: #c9a24a; font-weight: 700; }
+.carta--cascanueces .estrella { color: #c9a24a; }
+.carta--cascanueces .carta__link { color: #7a1f2b; }
+.carta--cascanueces .carta__firma span { font-style: italic; }
+.carta--cascanueces .carta__firma strong { font-family: 'Cinzel Decorative', Georgia, serif; color: #7a1f2b; font-size: 24px; }
+.carta--cascanueces .carta__estilo-tag { background: #1c2340; color: #c9a24a; font-family: var(--f-texto); }
+.carta--cascanueces.carta--compacta { padding: calc(var(--esp-2) + 12px) calc(var(--esp-3) + 6px) calc(var(--esp-3) + 6px); }
+
+/* ===== Diálogos ===== */
+.dialogo {
+  border: 0; border-radius: var(--r-2); padding: var(--esp-3); width: min(460px, calc(100vw - 32px));
+  background: var(--papel); color: var(--tinta); box-shadow: var(--sombra);
+}
+.dialogo::backdrop { background: rgb(6 18 14 / .72); backdrop-filter: blur(3px); }
+.dialogo h2 { font-family: var(--f-titulo); color: var(--rojo-osc); font-size: 32px; margin: 0 0 8px; line-height: 1.1; }
+.dialogo p { margin: 0 0 var(--esp-2); color: #4a3c34; }
+.dialogo .btn--secundario { color: var(--verde); }
+.dialogo .btn--peligro { background: var(--rojo); color: #fff; border-color: var(--rojo); }
+.dialogo .btn--texto { color: var(--tinta-suave); }
+.dialogo[open] { animation: aparecer .25s ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.dialogo--bienvenida { text-align: center; }
+.bienvenida__santa { font-size: 64px; line-height: 1; animation: flotar 3s ease-in-out infinite; }
+.codigo-grande {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 30px; font-weight: 800; letter-spacing: 4px;
+  text-align: center; background: #fff4df; border: 2px dashed var(--oro); border-radius: var(--r-1); padding: 14px; color: var(--rojo-osc) !important;
+}
+.dialogo--carta { width: min(680px, calc(100vw - 24px)); padding: 0; background: transparent; box-shadow: none; overflow: visible; }
+.dialogo--carta .carta { max-height: calc(100dvh - 48px); overflow-y: auto; }
+.dialogo__cerrar {
+  position: absolute; top: -14px; right: -6px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--crema); color: var(--rojo-osc); font-size: 26px; font-weight: 800; box-shadow: var(--sombra);
+}
+
+/* ===== Aviso (toast) ===== */
+.aviso {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translate(-50%, 140%);
+  background: var(--crema); color: var(--rojo-osc); font-weight: 800; padding: 12px 20px; border-radius: 999px;
+  box-shadow: var(--sombra); transition: transform .3s ease; z-index: 50; max-width: calc(100vw - 32px); text-align: center;
+}
+.aviso--visible { transform: translate(-50%, 0); }
+
+.pie { text-align: center; padding: var(--esp-3) var(--esp-2) calc(var(--esp-3) + env(safe-area-inset-bottom)); color: #b8ab98; font-size: 13px; }
+
+@media (max-width: 600px) {
+  .carta { padding: var(--esp-2); }
+  .carta--cascanueces { padding: calc(var(--esp-2) + 14px); font-size: 18px; }
+  .editor__form { padding: var(--esp-2); }
+  .barra-mia { flex-direction: column; align-items: stretch; }
+  .barra-mia .acciones .btn { flex: 1; }
+  .codigo { justify-content: space-between; border-radius: var(--r-1); }
+  .editor__vista { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="nieve-fondo" aria-hidden="true"></div>
+
+<header class="cabecera">
+  <div class="cabecera__marca">
+    <svg class="cabecera__icono" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="5" fill="var(--crema)" stroke="var(--rojo)" stroke-width="4"/><path d="M8 18l24 18 24-18" fill="none" stroke="var(--rojo)" stroke-width="4"/><circle cx="32" cy="36" r="7" fill="var(--oro)"/></svg>
+    <div>
+      <h1>Cartas a Santa</h1>
+      <p class="cabecera__sub" id="cuentaRegresiva"></p>
+    </div>
+  </div>
+  <p class="cabecera__hola" id="saludo" hidden></p>
+</header>
+
+<nav class="pestanas" role="tablist" aria-label="Secciones">
+  <button role="tab" id="tab-mia" aria-controls="vista-mia" aria-selected="true">Mi carta</button>
+  <button role="tab" id="tab-familia" aria-controls="vista-familia" aria-selected="false">Mi familia <span class="contador" id="contadorFamilia"></span></button>
+</nav>
+
+<main>
+  <!-- MI CARTA -->
+  <section id="vista-mia" role="tabpanel" aria-labelledby="tab-mia">
+    <div id="miVacia" class="vacio" hidden>
+      <div class="vacio__sobre" aria-hidden="true">✉️</div>
+      <h2>Aún no has escrito tu carta</h2>
+      <p>Cuéntale a Santa qué quieres esta Navidad. Tu familia podrá verla desde su teléfono o computadora.</p>
+      <div class="acciones">
+        <button class="btn btn--primario" data-accion="nueva">Escribir mi carta</button>
+        <button class="btn btn--texto" data-accion="recuperar">Ya tengo carta en otro dispositivo</button>
+      </div>
+    </div>
+
+    <div id="miCarta" hidden>
+      <div class="barra-mia">
+        <div class="codigo">
+          <span class="codigo__etiqueta">Tu código secreto</span>
+          <code id="miCodigo"></code>
+          <button class="btn btn--chico" data-accion="copiar">Copiar</button>
+        </div>
+        <div class="acciones">
+          <button class="btn btn--primario" data-accion="editar">Editar carta</button>
+          <button class="btn btn--peligro" data-accion="eliminar">Eliminar</button>
+        </div>
+      </div>
+      <p class="ayuda">Guarda tu código: con él puedes editar tu carta desde otro dispositivo.</p>
+      <div id="miCartaVista"></div>
+    </div>
+
+    <form id="editor" class="editor" hidden novalidate>
+      <div class="editor__form">
+        <h2 id="editorTitulo">Escribe tu carta</h2>
+
+        <label class="campo">
+          <span>Tu nombre</span>
+          <input id="fNombre" name="nombre" maxlength="40" autocomplete="given-name" required placeholder="Ej. Sofía">
+        </label>
+
+        <fieldset class="campo">
+          <legend>Elige el estilo de tu carta</legend>
+          <div class="estilos" id="selectorEstilo">
+            <label class="estilo-op estilo-op--clasico">
+              <input type="radio" name="estilo" value="clasico" checked>
+              <span class="estilo-op__muestra" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="estilo-op__nombre">Navideño</span>
+              <span class="estilo-op__desc">Rojo, blanco y verde con nieve</span>
+            </label>
+            <label class="estilo-op estilo-op--grinch">
+              <input type="radio" name="estilo" value="grinch">
+              <span class="estilo-op__muestra" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="estilo-op__nombre">Grinch</span>
+              <span class="estilo-op__desc">Verde travieso, chueco y con corazón</span>
+            </label>
+            <label class="estilo-op estilo-op--cascanueces">
+              <input type="radio" name="estilo" value="cascanueces">
+              <span class="estilo-op__muestra" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="estilo-op__nombre">Cascanueces</span>
+              <span class="estilo-op__desc">Azul real, vino y oro de ballet</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="campo">
+          <span>Tu mensaje para Santa <small>(opcional)</small></span>
+          <textarea id="fMensaje" name="mensaje" rows="4" maxlength="2000" placeholder="Este año me porté muy bien…"></textarea>
+        </label>
+
+        <fieldset class="campo">
+          <legend>Mi lista de deseos</legend>
+          <ul class="deseos-editor" id="deseosEditor"></ul>
+          <div class="nuevo-deseo">
+            <input id="fDeseo" maxlength="120" placeholder="Agrega un deseo y presiona Enter" aria-label="Nuevo deseo">
+            <button type="button" class="btn btn--secundario" data-accion="agregar-deseo">Agregar</button>
+          </div>
+          <p class="ayuda">Marca con ★ tus favoritos. Puedes pegar un link (https://) para que sepan cuál es.</p>
+        </fieldset>
+
+        <p class="error" id="editorError" role="alert" hidden></p>
+
+        <div class="acciones acciones--fin">
+          <button type="button" class="btn btn--texto" data-accion="cancelar">Cancelar</button>
+          <button type="submit" class="btn btn--primario" id="btnGuardar">Guardar carta</button>
+        </div>
+      </div>
+      <div class="editor__vista">
+        <p class="editor__vista-titulo">Así se verá</p>
+        <div id="vistaPrevia"></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- FAMILIA -->
+  <section id="vista-familia" role="tabpanel" aria-labelledby="tab-familia" hidden>
+    <div class="familia-cabecera">
+      <h2>Cartas de mi familia</h2>
+      <p>Toca una carta para leerla completa.</p>
+    </div>
+    <div id="familiaGrid" class="familia-grid" aria-live="polite"></div>
+    <div id="familiaVacia" class="vacio" hidden>
+      <div class="vacio__sobre" aria-hidden="true">🎄</div>
+      <h2>Todavía no hay cartas</h2>
+      <p>Cuando alguien de tu familia escriba la suya, aparecerá aquí.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">Hecho con cariño para la familia · Navidad <span id="anio"></span></footer>
+
+<!-- Bienvenida -->
+<dialog id="dlgBienvenida" class="dialogo dialogo--bienvenida">
+  <div class="bienvenida__santa" aria-hidden="true">🎅</div>
+  <h2>¡Jo, jo, jo!</h2>
+  <p>¿Quieres unirte y escribir tu carta para Santa? Tu familia podrá ver tu lista de deseos.</p>
+  <div class="acciones acciones--columna">
+    <button class="btn btn--primario" data-accion="bienvenida-si">Sí, escribir mi carta</button>
+    <button class="btn btn--secundario" data-accion="bienvenida-no">Omitir, solo quiero ver</button>
+    <button class="btn btn--texto" data-accion="bienvenida-recuperar">Ya tengo carta (tengo mi código)</button>
+  </div>
+</dialog>
+
+<!-- Recuperar -->
+<dialog id="dlgRecuperar" class="dialogo">
+  <form method="dialog" id="formRecuperar">
+    <h2>Recuperar mi carta</h2>
+    <p>Escribe el código secreto que te apareció al guardar tu carta.</p>
+    <label class="campo">
+      <span>Código</span>
+      <input id="fCodigo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" maxlength="12">
+    </label>
+    <p class="error" id="recuperarError" role="alert" hidden></p>
+    <div class="acciones acciones--fin">
+      <button type="button" class="btn btn--texto" data-accion="cerrar-dialogo">Cancelar</button>
+      <button type="submit" class="btn btn--primario" value="ok">Recuperar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Código recién creado -->
+<dialog id="dlgCodigo" class="dialogo">
+  <h2>¡Tu carta va camino al Polo Norte! ✨</h2>
+  <p>Este es tu código secreto. Guárdalo (una foto sirve) para editar tu carta desde otro dispositivo.</p>
+  <p class="codigo-grande" id="codigoNuevo"></p>
+  <div class="acciones acciones--fin">
+    <button class="btn btn--secundario" data-accion="copiar">Copiar código</button>
+    <button class="btn btn--primario" data-accion="cerrar-dialogo">Listo</button>
+  </div>
+</dialog>
+
+<!-- Confirmar eliminar -->
+<dialog id="dlgEliminar" class="dialogo">
+  <h2>¿Eliminar tu carta?</h2>
+  <p>Tu familia ya no podrá verla y no se puede deshacer. Podrás escribir una nueva después.</p>
+  <div class="acciones acciones--fin">
+    <button class="btn btn--texto" data-accion="cerrar-dialogo">Conservarla</button>
+    <button class="btn btn--peligro" data-accion="confirmar-eliminar">Sí, eliminar</button>
+  </div>
+</dialog>
+
+<!-- Leer carta -->
+<dialog id="dlgLeer" class="dialogo dialogo--carta" aria-label="Carta">
+  <button class="dialogo__cerrar" data-accion="cerrar-dialogo" aria-label="Cerrar">×</button>
+  <div id="leerContenido"></div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script type="module">// Cartas a Santa — lógica del cliente (sin dependencias).
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+const LS_CODIGO = 'cartaSanta.codigo';
+const LS_VISTO = 'cartaSanta.bienvenidaVista';
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+const ESTILOS = {
+  clasico: { nombre: 'Navideño', saludo: 'Querido Santa:', firma: 'Con mucho cariño,' },
+  grinch: { nombre: 'Grinch', saludo: 'Oye, Santa…', firma: 'Con un corazón tres tallas más grande,' },
+  cascanueces: { nombre: 'Cascanueces', saludo: 'Estimadísimo Santa Claus:', firma: 'Con respeto y dulzura,' },
+};
+
+const estado = {
+  codigo: ls.get(LS_CODIGO),
+  mia: null,
+  cartas: [],
+  borrador: null, // { nombre, estilo, mensaje, deseos[] }
+  editando: false,
+};
+
+// ---------- API ----------
+// En GitHub Pages la página es estática y la API vive en Neon; en Neon o en local, misma URL.
+const API_NEON = 'https://br-dawn-hat-benx61d5-cartas.compute.c-9.us-east-2.aws.neon.tech';
+const API_BASE = /\.github\.io$/.test(location.hostname) ? API_NEON : '';
+
+async function api(ruta, { metodo = 'GET', cuerpo, conCodigo = false, codigo } = {}) {
+  const headers = {};
+  if (cuerpo) headers['content-type'] = 'application/json';
+  if (conCodigo) headers['x-carta-codigo'] = codigo ?? estado.codigo ?? '';
+  const r = await fetch(API_BASE + ruta, { method: metodo, headers, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const e = new Error(data.error || 'No se pudo conectar. Revisa tu internet.');
+    e.status = r.status;
+    throw e;
+  }
+  return data;
+}
+
+// ---------- Utilidades ----------
+function el(tag, attrs = {}, ...hijos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const h of hijos.flat()) if (h != null) n.append(h);
+  return n;
+}
+const svg = (marcado) => {
+  const t = document.createElement('template');
+  t.innerHTML = marcado.trim(); // solo marcado propio, nunca datos de usuarios
+  return t.content.firstChild;
+};
+
+let avisoTimer;
+function aviso(texto) {
+  const a = $('#aviso');
+  a.textContent = texto;
+  a.classList.add('aviso--visible');
+  clearTimeout(avisoTimer);
+  avisoTimer = setTimeout(() => a.classList.remove('aviso--visible'), 2600);
+}
+
+async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    aviso('Código copiado');
+  } catch {
+    aviso(`Tu código: ${texto}`);
+  }
+}
+
+function fechaCorta(iso) {
+  try {
+    return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+  } catch { return ''; }
+}
+
+const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Decoraciones por estilo (SVG propio) ----------
+const DECOR = {
+  clasico: `<svg viewBox="0 0 320 70" class="carta__adorno" aria-hidden="true">
+    <path d="M0 18 Q40 40 80 18 T160 18 T240 18 T320 18" fill="none" stroke="#1f5b3a" stroke-width="6" stroke-linecap="round"/>
+    <g>${[20, 60, 100, 140, 180, 220, 260, 300].map((x, i) => `<g transform="translate(${x} ${i % 2 ? 30 : 24})"><rect x="-4" y="-4" width="8" height="6" rx="1" fill="#c9a24a"/><circle r="9" cy="10" fill="${['#b3202a', '#c9a24a', '#2e7d4f', '#ffffff'][i % 4]}" stroke="#7d141b" stroke-width="${i % 4 === 3 ? 1.5 : 0}"/><circle r="3" cx="-3" cy="7" fill="#fff" opacity=".55"/></g>`).join('')}</g>
+  </svg>`,
+  grinch: `<svg viewBox="0 0 320 70" class="carta__adorno" aria-hidden="true">
+    <path d="M10 50 C40 10, 70 60, 100 30 S150 0, 170 40 S230 70, 250 25 S300 10, 312 44" fill="none" stroke="#3d5a12" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+    <g transform="translate(160 34) rotate(-8)"><path d="M0 14 C-22 -4,-12 -22,0 -9 C12 -22,22 -4,0 14Z" fill="#d7263d" stroke="#5a0d17" stroke-width="2"/><path d="M-5 -5 l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+    <g transform="translate(40 32) rotate(14)"><path d="M0 -16 L10 12 L-10 12Z" fill="#6aa121" stroke="#2f4a10" stroke-width="2"/><circle cy="-17" r="4" fill="#fff"/></g>
+    <g transform="translate(282 30) rotate(-18)"><path d="M0 -16 L10 12 L-10 12Z" fill="#6aa121" stroke="#2f4a10" stroke-width="2"/><circle cy="-17" r="4" fill="#fff"/></g>
+  </svg>`,
+  cascanueces: `<svg viewBox="0 0 320 90" class="carta__adorno" aria-hidden="true">
+    <g fill="none" stroke="#c9a24a" stroke-width="1.6"><path d="M20 45 H120 M200 45 H300"/><path d="M120 45 c10 -14 22 -14 26 0 M200 45 c-10 -14 -22 -14 -26 0"/><circle cx="20" cy="45" r="3" fill="#c9a24a"/><circle cx="300" cy="45" r="3" fill="#c9a24a"/></g>
+    <g transform="translate(160 6)">
+      <rect x="-11" y="0" width="22" height="20" rx="2" fill="#1c2340" stroke="#c9a24a" stroke-width="1.5"/>
+      <path d="M-11 4 h22" stroke="#c9a24a" stroke-width="1.5"/><circle cy="10" r="2.4" fill="#c9a24a"/>
+      <rect x="-9" y="20" width="18" height="16" rx="3" fill="#f3d9c1"/>
+      <circle cx="-4" cy="26" r="1.6" fill="#1c2340"/><circle cx="4" cy="26" r="1.6" fill="#1c2340"/>
+      <path d="M-7 31 h14" stroke="#fff" stroke-width="3"/><path d="M-5 33 h10" stroke="#7a1f2b" stroke-width="1.6"/>
+      <path d="M-8 36 q8 14 16 0" fill="#fff"/>
+      <rect x="-12" y="40" width="24" height="26" rx="3" fill="#7a1f2b" stroke="#c9a24a" stroke-width="1.2"/>
+      <path d="M-12 50 h24 M-12 57 h24" stroke="#c9a24a" stroke-width="1.2"/><path d="M0 40 v26" stroke="#c9a24a" stroke-width="1"/>
+      <rect x="-10" y="66" width="8" height="18" fill="#1c2340"/><rect x="2" y="66" width="8" height="18" fill="#1c2340"/>
+    </g>
+  </svg>`,
+};
+
+function capaNieve(cantidad = 18) {
+  const capa = el('div', { class: 'carta__nieve', 'aria-hidden': 'true' });
+  if (reducirMovimiento) return capa;
+  for (let i = 0; i < cantidad; i++) {
+    const c = el('span', { text: i % 3 ? '❄' : '•' });
+    c.style.left = `${Math.random() * 100}%`;
+    c.style.fontSize = `${8 + Math.random() * 12}px`;
+    c.style.animationDuration = `${6 + Math.random() * 8}s`;
+    c.style.animationDelay = `${-Math.random() * 12}s`;
+    c.style.setProperty('--deriva', `${(Math.random() - 0.5) * 60}px`);
+    capa.append(c);
+  }
+  return capa;
+}
+
+// ---------- Render de una carta ----------
+function renderCarta(c, { compacta = false } = {}) {
+  const est = ESTILOS[c.estilo] ? c.estilo : 'clasico';
+  const meta = ESTILOS[est];
+  const deseos = Array.isArray(c.deseos) ? c.deseos : [];
+  const lista = compacta ? deseos.slice(0, 3) : deseos;
+
+  const carta = el('article', { class: `carta carta--${est}${compacta ? ' carta--compacta' : ''}` });
+  if (est === 'clasico') carta.append(capaNieve(compacta ? 10 : 22));
+  carta.append(svg(DECOR[est]));
+
+  const cuerpo = el('div', { class: 'carta__cuerpo' });
+  if (compacta) {
+    cuerpo.append(el('h3', { class: 'carta__nombre', text: c.nombre || 'Sin nombre' }));
+  } else {
+    cuerpo.append(el('p', { class: 'carta__saludo', text: meta.saludo }));
+    if (c.mensaje) cuerpo.append(el('p', { class: 'carta__mensaje', text: c.mensaje }));
+  }
+
+  cuerpo.append(el('p', { class: 'carta__subtitulo', text: compacta ? 'Quiere…' : 'Mi lista de deseos' }));
+  if (lista.length) {
+    const ul = el('ol', { class: 'carta__deseos' });
+    for (const d of lista) {
+      const li = el('li', { class: d.favorito ? 'es-favorito' : null });
+      if (d.favorito) li.append(el('span', { class: 'estrella', 'aria-label': 'Favorito', text: '★' }));
+      li.append(el('span', { text: d.texto }));
+      if (!compacta && d.link && /^https:\/\//i.test(d.link)) {
+        li.append(' ', el('a', { href: d.link, target: '_blank', rel: 'noopener noreferrer', class: 'carta__link', text: 'ver' }));
+      }
+      ul.append(li);
+    }
+    cuerpo.append(ul);
+    if (compacta && deseos.length > 3) cuerpo.append(el('p', { class: 'carta__mas', text: `y ${deseos.length - 3} deseo${deseos.length - 3 === 1 ? '' : 's'} más` }));
+  } else {
+    cuerpo.append(el('p', { class: 'carta__vacia', text: 'Todavía no hay deseos en la lista.' }));
+  }
+
+  if (!compacta) {
+    cuerpo.append(
+      el('p', { class: 'carta__firma' }, el('span', { text: meta.firma }), el('strong', { text: c.nombre || 'Tu nombre' })),
+    );
+    if (c.actualizada) cuerpo.append(el('p', { class: 'carta__fecha', text: `Actualizada el ${fechaCorta(c.actualizada)}` }));
+  } else {
+    cuerpo.append(el('span', { class: 'carta__estilo-tag', text: meta.nombre }));
+  }
+  carta.append(cuerpo);
+  return carta;
+}
+
+// ---------- Pestañas ----------
+function mostrarPestana(cual) {
+  for (const [tab, panel] of [['#tab-mia', '#vista-mia'], ['#tab-familia', '#vista-familia']]) {
+    const activa = tab === `#tab-${cual}`;
+    $(tab).setAttribute('aria-selected', String(activa));
+    $(panel).hidden = !activa;
+  }
+  if (cual === 'familia') cargarCartas();
+}
+
+// ---------- Mi carta ----------
+function pintarMia() {
+  const editor = $('#editor');
+  $('#miVacia').hidden = !!estado.mia || estado.editando;
+  $('#miCarta').hidden = !estado.mia || estado.editando;
+  editor.hidden = !estado.editando;
+  if (estado.mia && !estado.editando) {
+    $('#miCodigo').textContent = estado.codigo || '';
+    $('#miCartaVista').replaceChildren(renderCarta(estado.mia));
+  }
+  const saludo = $('#saludo');
+  saludo.hidden = !estado.mia;
+  if (estado.mia) saludo.textContent = `Hola, ${estado.mia.nombre} 👋`;
+}
+
+async function cargarMia() {
+  if (!estado.codigo) { estado.mia = null; return; }
+  try {
+    const { carta } = await api('/api/mia', { conCodigo: true });
+    estado.mia = carta;
+  } catch (e) {
+    if (e.status === 404) { ls.del(LS_CODIGO); estado.codigo = null; estado.mia = null; }
+  }
+}
+
+// ---------- Editor ----------
+function abrirEditor() {
+  const base = estado.mia || { nombre: '', estilo: 'clasico', mensaje: '', deseos: [] };
+  estado.borrador = { ...base, deseos: (base.deseos || []).map((d) => ({ ...d })) };
+  estado.editando = true;
+  $('#editorTitulo').textContent = estado.mia ? 'Editar mi carta' : 'Escribe tu carta';
+  $('#btnGuardar').textContent = estado.mia ? 'Guardar cambios' : 'Guardar carta';
+  $('#fNombre').value = estado.borrador.nombre;
+  $('#fMensaje').value = estado.borrador.mensaje;
+  const radio = $(`input[name="estilo"][value="${estado.borrador.estilo}"]`);
+  if (radio) radio.checked = true;
+  $('#editorError').hidden = true;
+  mostrarPestana('mia');
+  pintarMia();
+  pintarDeseosEditor();
+  pintarVistaPrevia();
+  $('#fNombre').focus({ preventScroll: true });
+  $('#editor').scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', block: 'start' });
+}
+
+function cerrarEditor() {
+  estado.editando = false;
+  estado.borrador = null;
+  pintarMia();
+}
+
+function pintarDeseosEditor() {
+  const ul = $('#deseosEditor');
+  const items = estado.borrador.deseos.map((d, i) => {
+    const li = el('li', { class: 'deseo-item' });
+    const fav = el('button', {
+      type: 'button', class: `deseo-item__fav${d.favorito ? ' activo' : ''}`,
+      'aria-pressed': String(!!d.favorito), 'aria-label': `Marcar "${d.texto}" como favorito`, 'data-i': i, 'data-accion': 'fav', text: '★',
+    });
+    const texto = el('input', { class: 'deseo-item__texto', value: d.texto, maxlength: 120, 'aria-label': 'Deseo', 'data-i': i, 'data-campo': 'texto' });
+    const link = el('input', { class: 'deseo-item__link', value: d.link || '', placeholder: 'Link (opcional)', inputmode: 'url', 'aria-label': 'Link del deseo', 'data-i': i, 'data-campo': 'link' });
+    const quitar = el('button', { type: 'button', class: 'deseo-item__quitar', 'aria-label': `Quitar "${d.texto}"`, 'data-i': i, 'data-accion': 'quitar', text: '×' });
+    li.append(fav, el('div', { class: 'deseo-item__campos' }, texto, link), quitar);
+    return li;
+  });
+  ul.replaceChildren(...items);
+}
+
+function pintarVistaPrevia() {
+  if (!estado.borrador) return;
+  $('#vistaPrevia').replaceChildren(renderCarta({ ...estado.borrador, actualizada: null }));
+}
+
+function agregarDeseo() {
+  const input = $('#fDeseo');
+  const texto = input.value.trim();
+  if (!texto) { input.focus(); return; }
+  if (estado.borrador.deseos.length >= 30) { aviso('Máximo 30 deseos'); return; }
+  estado.borrador.deseos.push({ texto, link: '', favorito: false });
+  input.value = '';
+  pintarDeseosEditor();
+  pintarVistaPrevia();
+  input.focus();
+}
+
+function mostrarError(id, texto) {
+  const p = $(id);
+  p.textContent = texto;
+  p.hidden = !texto;
+}
+
+async function guardar(ev) {
+  ev.preventDefault();
+  const b = estado.borrador;
+  b.nombre = $('#fNombre').value.trim();
+  b.mensaje = $('#fMensaje').value;
+  if (!b.nombre) { mostrarError('#editorError', 'Escribe tu nombre para que Santa sepa de quién es.'); $('#fNombre').focus(); return; }
+  const pendiente = $('#fDeseo').value.trim();
+  if (pendiente) { agregarDeseo(); }
+  if (b.deseos.some((d) => d.link && !/^https:\/\//i.test(d.link))) {
+    mostrarError('#editorError', 'Los links deben empezar con https://'); return;
+  }
+  const btn = $('#btnGuardar');
+  btn.disabled = true;
+  btn.textContent = 'Guardando…';
+  mostrarError('#editorError', '');
+  const cuerpo = { nombre: b.nombre, estilo: b.estilo, mensaje: b.mensaje, deseos: b.deseos };
+  try {
+    if (estado.mia) {
+      const { carta } = await api('/api/mia', { metodo: 'PUT', cuerpo, conCodigo: true });
+      estado.mia = carta;
+      cerrarEditor();
+      aviso('Carta guardada ✨');
+    } else {
+      const { carta, codigo } = await api('/api/cartas', { metodo: 'POST', cuerpo });
+      estado.mia = carta;
+      estado.codigo = codigo;
+      ls.set(LS_CODIGO, codigo);
+      ls.set(LS_VISTO, '1');
+      cerrarEditor();
+      $('#codigoNuevo').textContent = codigo;
+      $('#dlgCodigo').showModal();
+    }
+    cargarCartas();
+  } catch (e) {
+    mostrarError('#editorError', e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = estado.mia ? 'Guardar cambios' : 'Guardar carta';
+  }
+}
+
+// ---------- Familia ----------
+let cargandoFamilia = false;
+async function cargarCartas() {
+  if (cargandoFamilia) return;
+  cargandoFamilia = true;
+  const grid = $('#familiaGrid');
+  if (!estado.cartas.length) grid.setAttribute('aria-busy', 'true');
+  try {
+    const { cartas } = await api('/api/cartas');
+    estado.cartas = cartas;
+    pintarFamilia();
+  } catch (e) {
+    if (!estado.cartas.length) {
+      grid.replaceChildren(el('p', { class: 'error', text: e.message }));
+    }
+  } finally {
+    grid.removeAttribute('aria-busy');
+    cargandoFamilia = false;
+  }
+}
+
+function pintarFamilia() {
+  const otras = estado.cartas.filter((c) => c.id !== estado.mia?.id);
+  $('#contadorFamilia').textContent = otras.length ? String(otras.length) : '';
+  $('#familiaVacia').hidden = otras.length > 0;
+  const grid = $('#familiaGrid');
+  grid.replaceChildren(...otras.map((c) => {
+    const btn = el('button', { class: 'familia-item', 'data-id': c.id, 'aria-label': `Leer la carta de ${c.nombre}` });
+    btn.append(renderCarta(c, { compacta: true }));
+    return btn;
+  }));
+}
+
+function leerCarta(id) {
+  const c = estado.cartas.find((x) => x.id === id);
+  if (!c) return;
+  $('#leerContenido').replaceChildren(renderCarta(c));
+  $('#dlgLeer').showModal();
+}
+
+// ---------- Recuperar ----------
+async function recuperar(ev) {
+  ev.preventDefault();
+  const codigo = $('#fCodigo').value.trim().toUpperCase();
+  if (!codigo) { mostrarError('#recuperarError', 'Escribe tu código.'); return; }
+  try {
+    const { carta } = await api('/api/mia', { conCodigo: true, codigo });
+    estado.codigo = codigo;
+    estado.mia = carta;
+    ls.set(LS_CODIGO, codigo);
+    ls.set(LS_VISTO, '1');
+    $('#dlgRecuperar').close();
+    mostrarPestana('mia');
+    pintarMia();
+    pintarFamilia();
+    aviso(`¡Hola de nuevo, ${carta.nombre}!`);
+  } catch (e) {
+    mostrarError('#recuperarError', e.message);
+  }
+}
+
+function abrirRecuperar() {
+  $('#fCodigo').value = '';
+  mostrarError('#recuperarError', '');
+  $('#dlgRecuperar').showModal();
+}
+
+// ---------- Eliminar ----------
+async function eliminar() {
+  try {
+    await api('/api/mia', { metodo: 'DELETE', conCodigo: true });
+    ls.del(LS_CODIGO);
+    estado.codigo = null;
+    estado.mia = null;
+    $('#dlgEliminar').close();
+    pintarMia();
+    cargarCartas();
+    aviso('Tu carta fue eliminada');
+  } catch (e) {
+    $('#dlgEliminar').close();
+    aviso(e.message);
+  }
+}
+
+// ---------- Eventos ----------
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-accion]');
+  const item = ev.target.closest('.familia-item');
+  if (item && !b) { leerCarta(item.dataset.id); return; }
+  if (!b) {
+    // Click en el fondo de un diálogo lo cierra
+    if (ev.target instanceof HTMLDialogElement) ev.target.close();
+    return;
+  }
+  const accion = b.dataset.accion;
+  switch (accion) {
+    case 'nueva': case 'editar': abrirEditor(); break;
+    case 'cancelar': cerrarEditor(); break;
+    case 'recuperar': abrirRecuperar(); break;
+    case 'eliminar': $('#dlgEliminar').showModal(); break;
+    case 'confirmar-eliminar': eliminar(); break;
+    case 'copiar': copiar(estado.codigo || ''); break;
+    case 'cerrar-dialogo': b.closest('dialog')?.close(); break;
+    case 'agregar-deseo': agregarDeseo(); break;
+    case 'fav': {
+      const d = estado.borrador.deseos[+b.dataset.i];
+      d.favorito = !d.favorito;
+      pintarDeseosEditor(); pintarVistaPrevia(); break;
+    }
+    case 'quitar': {
+      estado.borrador.deseos.splice(+b.dataset.i, 1);
+      pintarDeseosEditor(); pintarVistaPrevia(); break;
+    }
+    case 'bienvenida-si': ls.set(LS_VISTO, '1'); $('#dlgBienvenida').close(); abrirEditor(); break;
+    case 'bienvenida-no': ls.set(LS_VISTO, '1'); $('#dlgBienvenida').close(); mostrarPestana('familia'); break;
+    case 'bienvenida-recuperar': ls.set(LS_VISTO, '1'); $('#dlgBienvenida').close(); abrirRecuperar(); break;
+  }
+});
+
+$('#tab-mia').addEventListener('click', () => mostrarPestana('mia'));
+$('#tab-familia').addEventListener('click', () => mostrarPestana('familia'));
+$('.pestanas').addEventListener('keydown', (ev) => {
+  if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+  const siguiente = $('#tab-mia').getAttribute('aria-selected') === 'true' ? 'familia' : 'mia';
+  mostrarPestana(siguiente);
+  $(`#tab-${siguiente}`).focus();
+});
+
+$('#editor').addEventListener('submit', guardar);
+$('#formRecuperar').addEventListener('submit', recuperar);
+$('#fDeseo').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); agregarDeseo(); } });
+$('#fNombre').addEventListener('input', (ev) => { estado.borrador.nombre = ev.target.value; pintarVistaPrevia(); });
+$('#fMensaje').addEventListener('input', (ev) => { estado.borrador.mensaje = ev.target.value; pintarVistaPrevia(); });
+$('#selectorEstilo').addEventListener('change', (ev) => { estado.borrador.estilo = ev.target.value; pintarVistaPrevia(); });
+$('#deseosEditor').addEventListener('input', (ev) => {
+  const i = ev.target.dataset.i;
+  const campo = ev.target.dataset.campo;
+  if (i == null || !campo) return;
+  estado.borrador.deseos[+i][campo] = ev.target.value;
+  pintarVistaPrevia();
+});
+
+// Refresca las cartas de la familia de vez en cuando y al volver a la pestaña.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) cargarCartas(); });
+setInterval(() => { if (!document.hidden) cargarCartas(); }, 30000);
+
+// ---------- Inicio ----------
+function cuentaRegresiva() {
+  const hoy = new Date();
+  const anio = hoy.getMonth() === 11 && hoy.getDate() > 25 ? hoy.getFullYear() + 1 : hoy.getFullYear();
+  const navidad = new Date(anio, 11, 25);
+  const inicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  const dias = Math.round((navidad - inicio) / 86400000);
+  $('#anio').textContent = String(anio);
+  $('#cuentaRegresiva').textContent =
+    dias === 0 ? '¡Hoy es Navidad! 🎄' : dias === 1 ? '¡Mañana es Navidad!' : `Faltan ${dias} días para Navidad`;
+}
+
+function nieveFondo() {
+  if (reducirMovimiento) return;
+  const capa = $('.nieve-fondo');
+  for (let i = 0; i < 40; i++) {
+    const c = el('span');
+    c.style.left = `${Math.random() * 100}%`;
+    const t = 2 + Math.random() * 4;
+    c.style.width = c.style.height = `${t}px`;
+    c.style.animationDuration = `${10 + Math.random() * 14}s`;
+    c.style.animationDelay = `${-Math.random() * 20}s`;
+    c.style.opacity = String(0.35 + Math.random() * 0.5);
+    capa.append(c);
+  }
+}
+
+(async function iniciar() {
+  cuentaRegresiva();
+  nieveFondo();
+  await cargarMia();
+  pintarMia();
+  cargarCartas();
+  if (!estado.mia && !ls.get(LS_VISTO)) $('#dlgBienvenida').showModal();
+})();
+</script>
+</body>
+</html>

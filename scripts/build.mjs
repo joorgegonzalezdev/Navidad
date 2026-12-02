@@ -1,6 +1,6 @@
 // Empaqueta la función (servidor + página) en dist/index.mjs y dist/function.zip
 import { build } from 'esbuild';
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
@@ -28,6 +28,19 @@ await build({
   legalComments: 'none',
   logLevel: 'info',
 });
+
+// Página estática para GitHub Pages (raíz del repo): mismo HTML con CSS y JS incrustados.
+{
+  const [pagina, estilos, app] = await Promise.all(
+    ['public/index.html', 'public/styles.css', 'public/app.js'].map((f) => readFile(f, 'utf8')),
+  );
+  const html = pagina
+    .replace('/*__ESTILOS__*/', () => estilos)
+    .replace('/*__APP__*/', () => app.replace(/<\/script/gi, '<\\/script'));
+  await writeFile('index.html', `<!-- Generado por scripts/build.mjs desde public/. No editar a mano. -->\n${html}`);
+  await writeFile('.nojekyll', '');
+  console.log('index.html (GitHub Pages) listo');
+}
 
 if (process.argv.includes('--zip')) {
   // Compress-Archive en Windows, zip en Unix
