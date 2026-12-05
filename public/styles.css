@@ -221,7 +221,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 var(--esp-2) var(--esp-4); 
 .carta__deseos { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
 .carta__deseos li { overflow-wrap: anywhere; padding-left: 2px; }
 .carta__deseos .estrella { margin-right: 4px; }
-.carta__link { font-weight: 700; font-size: 13px; }
+.carta__link { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; word-break: break-word; }
+.carta__deseos .carta__link { font-size: 14px; white-space: nowrap; }
+.carta__link:hover { text-decoration-thickness: 2px; }
+.carta__link-marca { font-size: 13px; }
 .carta__vacia, .carta__mas { font-style: italic; opacity: .75; margin: 6px 0 0; }
 .carta__firma { margin: var(--esp-3) 0 0; display: grid; text-align: right; }
 .carta__firma strong { font-size: 30px; line-height: 1.1; }

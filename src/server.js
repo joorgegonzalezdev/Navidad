@@ -46,6 +46,23 @@ const json = (data, status = 200) =>
   });
 const error = (mensaje, status = 400) => json({ error: mensaje }, status);
 
+// "amazon.com/x" → "https://amazon.com/x"; solo http(s), cualquier otro esquema se descarta.
+function normalizarLink(valor) {
+  let s = String(valor ?? '').trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return '';
+    if (!/^[\w-]+(\.[\w-]+)+([/?#:]|$)/i.test(s)) return '';
+    s = `https://${s}`;
+  }
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+  } catch {
+    return '';
+  }
+}
+
 function limpiarCarta(body, { parcial = false } = {}) {
   if (!body || typeof body !== 'object') throw new Error('Datos inválidos.');
   const out = {};
@@ -70,8 +87,7 @@ function limpiarCarta(body, { parcial = false } = {}) {
     out.deseos = body.deseos
       .map((d) => {
         const texto = String(d?.texto ?? '').trim();
-        let link = String(d?.link ?? '').trim();
-        if (link && !/^https:\/\//i.test(link)) link = '';
+        const link = normalizarLink(d?.link);
         return { texto: texto.slice(0, 120), link: link.slice(0, 500), favorito: Boolean(d?.favorito) };
       })
       .filter((d) => d.texto);

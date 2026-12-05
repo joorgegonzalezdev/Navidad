@@ -87,6 +87,39 @@ function fechaCorta(iso) {
 
 const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ---------- Enlaces ----------
+// Acepta "amazon.com/x", "www.x.com" o "http(s)://..." y devuelve una URL segura, o '' si no parece link.
+function normalizarLink(valor) {
+  let s = String(valor ?? '').trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return ''; // javascript:, data:, etc.
+    if (!/^[\w-]+(\.[\w-]+)+([/?#:]|$)/i.test(s)) return '';
+    s = `https://${s}`;
+  }
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+  } catch { return ''; }
+}
+
+const RE_URL = /(https?:\/\/[^\s<>"]+|www\.[^\s<>"]+)/gi;
+function enlace(href, texto) {
+  return el('a', { href, target: '_blank', rel: 'noopener noreferrer', class: 'carta__link', text: texto });
+}
+// Convierte en enlaces clicables las URLs dentro de un texto (sin usar innerHTML).
+function conEnlaces(texto, { activos = true } = {}) {
+  const partes = String(texto ?? '').split(RE_URL);
+  return partes.map((p, i) => {
+    if (i % 2 === 0) return p;
+    const limpio = p.replace(/[.,;:!?)\]]+$/, '');
+    const resto = p.slice(limpio.length);
+    const href = normalizarLink(limpio);
+    if (!href || !activos) return p;
+    return [enlace(href, limpio), resto];
+  }).flat().filter((x) => x !== '');
+}
+
 // ---------- Decoraciones por estilo (SVG propio) ----------
 const DECOR = {
   clasico: `<svg viewBox="0 0 320 70" class="carta__adorno" aria-hidden="true">
@@ -146,7 +179,7 @@ function renderCarta(c, { compacta = false } = {}) {
     cuerpo.append(el('h3', { class: 'carta__nombre', text: c.nombre || 'Sin nombre' }));
   } else {
     cuerpo.append(el('p', { class: 'carta__saludo', text: meta.saludo }));
-    if (c.mensaje) cuerpo.append(el('p', { class: 'carta__mensaje', text: c.mensaje }));
+    if (c.mensaje) cuerpo.append(el('p', { class: 'carta__mensaje' }, conEnlaces(c.mensaje)));
   }
 
   cuerpo.append(el('p', { class: 'carta__subtitulo', text: compacta ? 'Quiere…' : 'Mi lista de deseos' }));
@@ -155,9 +188,14 @@ function renderCarta(c, { compacta = false } = {}) {
     for (const d of lista) {
       const li = el('li', { class: d.favorito ? 'es-favorito' : null });
       if (d.favorito) li.append(el('span', { class: 'estrella', 'aria-label': 'Favorito', text: '★' }));
-      li.append(el('span', { text: d.texto }));
-      if (!compacta && d.link && /^https:\/\//i.test(d.link)) {
-        li.append(' ', el('a', { href: d.link, target: '_blank', rel: 'noopener noreferrer', class: 'carta__link', text: 'ver' }));
+      // En la vista compacta la tarjeta entera es un botón: ahí no se anidan enlaces.
+      li.append(el('span', {}, conEnlaces(d.texto, { activos: !compacta })));
+      const href = normalizarLink(d.link);
+      const yaEnTexto = href && String(d.texto).includes(String(d.link).trim().replace(/^https?:\/\//i, ''));
+      if (href && !yaEnTexto) {
+        li.append(' ', compacta
+          ? el('span', { class: 'carta__link-marca', 'aria-label': 'Tiene enlace', text: '🔗' })
+          : enlace(href, 'Ver enlace ↗'));
       }
       ul.append(li);
     }
@@ -288,9 +326,11 @@ async function guardar(ev) {
   if (!b.nombre) { mostrarError('#editorError', 'Escribe tu nombre para que Santa sepa de quién es.'); $('#fNombre').focus(); return; }
   const pendiente = $('#fDeseo').value.trim();
   if (pendiente) { agregarDeseo(); }
-  if (b.deseos.some((d) => d.link && !/^https:\/\//i.test(d.link))) {
-    mostrarError('#editorError', 'Los links deben empezar con https://'); return;
+  const malo = b.deseos.find((d) => d.link?.trim() && !normalizarLink(d.link));
+  if (malo) {
+    mostrarError('#editorError', `El link de "${malo.texto}" no parece válido. Pega la dirección completa, ej. amazon.com.mx/...`); return;
   }
+  for (const d of b.deseos) d.link = normalizarLink(d.link);
   const btn = $('#btnGuardar');
   btn.disabled = true;
   btn.textContent = 'Guardando…';
